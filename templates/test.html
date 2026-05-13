@@ -1,0 +1,1667 @@
+{% verbatim %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Shroti Telecom Pvt. Ltd. Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+     <!--Remixicon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css"
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/logo.png" />
+   <link rel="icon" type="image/png" sizes="16x16" href="/static/logo.png" />
+   <link rel="apple-touch-icon" href="/static/logo.png" />
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(37, 99, 235, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.8); }
+        }
+        
+        @keyframes whatsapp-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes imageZoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .animate-pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        .animate-whatsapp-pulse {
+            animation: whatsapp-pulse 2s ease-in-out infinite;
+        }
+        
+        .animate-imageZoomIn {
+            animation: imageZoomIn 0.3s ease-out forwards;
+        }
+        
+        .shimmer-bg {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.05));
+            filter: blur(40px);
+            z-index: 0;
+        }
+        
+        .whatsapp-button {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-button:hover {
+            background: linear-gradient(135deg, #1da851, #0d7d5a);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+        }
+        
+        .image-zoom-container {
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-zoom-container:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-viewer-overlay {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .image-viewer-img {
+            max-width: 95vw;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+        
+        .image-nav-button {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .image-nav-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        /* Add this to the existing styles section */
+.button-gradient {
+    background: linear-gradient(135deg, #10b981, #059669);
+    transition: all 0.3s ease;
+}
+
+.button-gradient:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+}
+/*.font-cursive {*/
+/*    font-family: 'Brush Script MT', 'Segoe Script', 'Apple Chancery', cursive;*/
+/*}*/
+
+/* Or for a more elegant cursive font, you could use: */
+.font-cursive {
+    font-family: 'Dancing Script', 'Pacifico', 'Great Vibes', cursive;
+}
+
+.font-cursive-bold {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    -webkit-text-stroke: 0.5px;
+    text-shadow: 
+        0 1px 1px rgba(0,0,0,0.2),
+        0 2px 2px rgba(0,0,0,0.15);
+    letter-spacing: 0.5px;
+}
+
+/* X (Twitter) icon style */
+.x-icon {
+    font-family: "Segoe UI", Roboto, Ubuntu, sans-serif;
+    font-weight: 900;
+    font-size: 1.2em;
+}
+
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Icon Components
+        const ShieldIcon = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+        );
+
+        const MenuIcon = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        );
+
+        const XIcon = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        );
+
+        const ChevronRightIcon = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+        );
+
+        const ChevronLeftIcon = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+        );
+
+        const MaximizeIcon = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" />
+            </svg>
+        );
+
+        // Products Data
+        const hardwareProducts = [
+            {
+                id: 14,
+                name: "TPMS",
+                fullName: "Theft Prevention Monitoring System",
+                image: "/static/TPMS-OUTSIDE.jpg",
+                features: ["Door, battery loop & motion monitoring", "4-channel battery voltage sensing", "SMS, voice call & GPRS alerts", "Local hooter activation"],
+                applications: "Telecom shelters, BTS sites",
+                category: "hardware",
+                icon: "shield-alt"
+            },
+            {
+                id: 15,
+                name: "IAMS",
+                fullName: "Intelligent Alarm Monitoring System - LevelTwo Dashboard",
+                image: "/static/IAMS.jpg",
+                features: ["Multi-sensor security (door, motion, temperature, fire)", "Intelligent alarm processing", "Customizable configurations", "Proven telecom deployments (3+ years)"],
+                applications: "Telecom cell sites, Tower & shelter security, Remote infrastructure protection",
+                category: "hardware",
+                icon: "bell"
+            },
+            {
+                id: 16,
+                name: "TPIAMS",
+                fullName: "Theft Prevention & Intelligent Alarm Monitoring System",
+                image: "/static/TPIAMS.jpg",
+                features: ["16-port alarm architecture", "EB/DG & battery monitoring", "5-level alert cascade with SOC support", "Power automation & diagnostics"],
+                applications: "Telecom cell sites, Remote infrastructure protection, Power system automation",
+                category: "hardware",
+                icon: "cogs"
+            },
+            {
+                id: 17,
+                name: "RMS",
+                fullName: "Remote Monitoring System v2.1.0",
+                image: "/static/RMS.jpg",
+                features: ["Real-time power & environment monitoring", "EB, DG, battery voltage visibility", "SMS, app & dashboard alerts", "Data logging & analysis"],
+                applications: "Telecom cell sites, Remote BTS shelters, Centralized NOC",
+                category: "hardware",
+                icon: "tachometer-alt"
+            },
+            {
+                id: 1,
+                name: "DCEM",
+                fullName: "Multi-Channel DC Energy Meter",
+                image: "/static/DCEM.jpg",
+                features: ["6-channel DC energy measurement", "RS485 Modbus communication", "Real-time data logging", "Solar-hybrid compatible"],
+                applications: "Solar-hybrid telecom towers, DC battery bank analysis, Generator energy tracking",
+                category: "hardware",
+                icon: "bolt"
+            },
+            {
+                id: 2,
+                name: "4G LTE GSM Modem",
+                fullName: "High-Speed Connectivity Module",
+                image: "/static/4g lte gsm MODEM.jpg",
+                features: ["High-speed LTE/GSM connectivity", "AT command controlled interface", "Real-time data & alert transmission", "TCP/IP protocol stack"],
+                applications: "Remote Monitoring System, IoT & Industrial Automation, Remote Asset Management",
+                category: "hardware",
+                icon: "wifi"
+            },
+            {
+                id: 3,
+                name: "DC-DC Converter",
+                fullName: "Power Conversion Module",
+                image: "/static/DC-DC Converter.jpg",
+                features: ["Converts higher DC input to regulated 12V & 18V", "High-efficiency switching", "Wide input voltage range", "Built-in protection (OV, OC, thermal)"],
+                applications: "RMS, IAMS, controllers, sensors, telecom cabinets",
+                category: "hardware",
+                icon: "exchange-alt"
+            },
+            {
+                id: 4,
+                name: "Fiber Cut Detection",
+                fullName: "Optical Fiber Monitoring System",
+                image: "/static/Fiber Cut Detection System.jpg",
+                features: ["Real-time fiber cut & fault detection", "Continuous optical fiber monitoring", "Instant alert generation", "GSM/4G LTE communication support"],
+                applications: "Telecom backbone networks, Mobile network towers, Data centers & ISP networks",
+                category: "hardware",
+                icon: "broadcast-tower"
+            },
+            {
+                id: 5,
+                name: "AMF Panel",
+                fullName: "Automatic Mains Failure Panel",
+                image: "/static/AMF Panel.jpg",
+                features: ["Intelligent power control system", "Continuous mains (EB) monitoring", "Automatic DG operation control", "Seamless EB/DG changeover"],
+                applications: "Telecom cell sites, Data centers, Industrial facilities, Critical infrastructure",
+                category: "hardware",
+                icon: "power-off"
+            },
+            {
+                id: 6,
+                name: "Wi-Fi with TPMS",
+                fullName: "IP-Based Alarm Reporting",
+                image: "/static/Wifi-with-TPMS.jpg",
+                features: ["IP-based alarm reporting", "WiFi/LAN network transmission", "NOC & cloud integration", "Real-time dashboard alerts"],
+                applications: "Telecom cell sites, IP-based NOC integration, Hybrid GSM-IP alarm systems",
+                category: "hardware",
+                icon: "network-wired"
+            },
+            {
+                id: 7,
+                name: "Retrofit Device",
+                fullName: "Legacy System Upgrade Module",
+                image: "/static/Retrofit.jpeg",
+                features: ["Upgrades legacy systems to IP monitoring", "Converts relay/dry-contact signals to IP data", "WiFi/LAN connectivity", "No hardware replacement needed"],
+                applications: "Legacy panel retrofitting, Cloud/NOC integration, Real-time alarm reporting",
+                category: "hardware",
+                icon: "tools"
+            },
+            {
+                id: 8,
+                name: "Fire & Smoke Sensor",
+                fullName: "Safety Detection System",
+                image: "/static/Fire N Smoke Sensor.jpg",
+                features: ["Smoke and heat/fire detection", "12V DC operation", "High sensitivity, low false alarm", "Telecom environment optimized"],
+                applications: "Telecom shelters, Battery rooms, Power equipment areas, Network operation rooms",
+                category: "hardware",
+                icon: "fire"
+            },
+            {
+                id: 9,
+                name: "Dual Display Meter",
+                fullName: "Voltage & Temperature Monitoring",
+                image: "/static/Dual Display Voltage N Temperature Meter.jpg",
+                features: ["DC voltage (4-50V) and temperature (-50~120°C)", "12V DC operation", "High precision 4-digit LED", "Push button calibration"],
+                applications: "Power supplies, battery monitoring, IoT projects, industrial panels",
+                category: "hardware",
+                icon: "thermometer-half"
+            },
+            {
+                id: 10,
+                name: "4-Relay PCB",
+                fullName: "4-Channel Control Module",
+                image: "/static/4-relay PCB.jpg",
+                features: ["4 independent relay channels", "AC/DC load switching", "Galvanic isolation", "Compact design"],
+                applications: "Telecom site automation, Alarm & security systems, Power control panels",
+                category: "hardware",
+                icon: "sliders-h"
+            },
+            {
+                id: 11,
+                name: "8-Relay PCB",
+                fullName: "8-Channel Control Module",
+                image: "/static/8-relay PCB.jpg",
+                features: ["8 independent relay channels", "Multi-load control capability", "Electrical isolation & safety", "Compact rugged design"],
+                applications: "Telecom site automation, Power control & distribution, Industrial automation",
+                category: "hardware",
+                icon: "sliders-h"
+            },
+            {
+                id: 12,
+                name: "Phase Selector PCB",
+                fullName: "3-Phase Auto-Monitoring System",
+                image: "/static/Phase Selector PCB.jpg",
+                features: ["3-Phase (R-Y-B) auto-monitoring", "Healthiest phase selection", "Phase failure detection", "Relay auto-switching"],
+                applications: "Telecom BTS, AMF panels, Data centers",
+                category: "hardware",
+                icon: "bolt"
+            },
+            {
+                id: 13,
+                name: "Three Phase EB Detection",
+                fullName: "3-Phase Monitoring System",
+                image: "/static/Three Phase EB Detection System.jpg",
+                features: ["3-phase AC EB input (R-Y-B) monitoring", "Phase failure & under-voltage detection", "Real-time EB status output", "AMF, RMS compatible"],
+                applications: "Telecom BTS sites, AMF panels, Power automation systems",
+                category: "hardware",
+                icon: "charging-station"
+            }
+        ];
+
+        const softwareProducts = [
+            {
+                id: 14,
+                name: "TPMS",
+                fullName: "Theft Prevention Monitoring System",
+                image: "/static/TPMS.png",
+                features: [
+                    "Large-scale nationwide site monitoring and management",
+                    "Comprehensive theft detection (BB disconnect, RRU disconnect, fiber cuts)",
+                    "Real-time system health monitoring (cover status, battery levels, supply failures)",
+                    "Advanced multi-parameter alarm management (MNSF, door security, voltage monitoring)",
+                    "Energy consumption tracking with month-to-month analytics",
+                    "Multi-level hierarchical filtering (regional, zone, cluster)",
+                    "PAN India coverage with real-time data visualization",
+                    "Site Running status dashboard with graphical analytics",
+                    "Instant Real-Time Alarm View with priority notifications",
+                    "Master Tracker system for comprehensive oversight and reporting"
+                ],
+                applications: "Nationwide telecom security networks, Large-scale theft prevention systems, Network operation centers, Multi-site equipment protection, Energy consumption analysis platforms, Real-time alert and notification systems",
+                category: "software",
+                icon: "shield-alt"
+            },
+            {
+                id: 15,
+                name: "IAMS",
+                fullName: "Intelligent Alarm Monitoring System - LevelTwo Dashboard",
+                image: "/static/IAMS.png",
+                features: [
+                    "Comprehensive site monitoring (Total Sites: 4,813)",
+                    "VIP site tracking (423 VIP Sites with priority monitoring)",
+                    "Real-time site status classification (Active, Non-Comm)",
+                    "Site updating/not updating status tracking",
+                    "Active alarm status monitoring",
+                    "Multi-level hierarchical access (LevelTwo Dashboard)",
+                    "Employee Master & Technician/Supervisor management",
+                    "Region/Zone/Cluster based filtering",
+                    "Master Tracker integration",
+                    "Comprehensive reporting system",
+                    "CDPL NOC integration support"
+                ],
+                applications: "Network Operation Centers (NOC), Telecom infrastructure monitoring, VIP site priority management, Technician dispatch systems, Multi-level organizational monitoring",
+                category: "software",
+                icon: "bell"
+            },
+            {
+                id: 16,
+                name: "TPIAMS",
+                fullName: "Theft Prevention & Intelligent Alarm Monitoring System",
+                image: "/static/TPIAMS.png",
+                features: [
+                    "Comprehensive site monitoring (Total Sites: 17,936)",
+                    "Real-time system health tracking (Cover Open, TPMS Battery, Hooter)",
+                    "Advanced theft management (BB Disconnect, RRU Disconnect, Fiber Cut)",
+                    "Intelligent alarm management (MNSF, Door Open, DGON, BTLV)",
+                    "Energy consumption analytics with SOBT/SODG/SOEB tracking",
+                    "Multi-level filtering (Region, Zone, Cluster, Client)",
+                    "Role-based access control (Super Admin, Client)",
+                    "Interactive dashboard with clickable elements",
+                    "Real-Time Alarm View & Pending Alarms tracking",
+                    "Master Tracker for comprehensive oversight"
+                ],
+                applications: "Large-scale telecom networks, Multi-site security management, Centralized NOC operations, Regional telecom monitoring, Energy optimization, Real-time alert systems",
+                category: "software",
+                icon: "cogs"
+            },
+            {
+                id: 17,
+                name: "RMS",
+                fullName: "Remote Monitoring System v2.1.0",
+                image: "/static/RMS.png",
+                features: [
+                    "Real-time power & environment monitoring",
+                    "EB, DG, battery voltage & site status monitoring",
+                    "SMS, app & dashboard alerts",
+                    "Data logging & analysis with live updates",
+                    "Communication & non-communication site tracking",
+                    "Site Type Distribution",
+                    "Uptime SLA",
+                    "Live Alarms",
+                    "Battery Health Analytics",
+                    "DCEM data"
+                ],
+                applications: "Telecom cell sites, Remote BTS shelters, Centralized NOC, Site management dashboard",
+                category: "software",
+                icon: "tachometer-alt"
+            },
+            {
+                id: 18,
+                name: "TPMS App",
+                fullName: "Theft Prevention Monitoring System Mobile Application",
+                image: "/static/TPMSApp1.jpg",
+                features: [
+                    "Mobile access to TPMS dashboard",
+                    "Real-time alarm notifications on mobile",
+                    "Site status monitoring on the go",
+                    "Push notifications for critical alarms",
+                    "User authentication and role-based access",
+                    "Interactive site maps and location tracking",
+                    "Report generation and data analytics",
+                    "Multi-language support"
+                ],
+                applications: "Field technicians, Site managers, NOC operators, Remote monitoring teams, On-the-go network supervision",
+                category: "software",
+                icon: "mobile-alt"
+            },
+            {
+                id: 19,
+                name: "Home Security App",
+                fullName: "Residential & Commercial Security Application",
+                image: "/static/HomeSecurityApp.jpg",
+                features: [
+                    "Real-time security monitoring for homes & offices",
+                    "Motion detection and intrusion alerts",
+                    "Door/window sensor integration",
+                    "Live video streaming support",
+                    "Remote arming/disarming functionality",
+                    "Family member/employee access management",
+                    "Emergency SOS button",
+                    "Activity logs and history"
+                ],
+                applications: "Residential security, Commercial property monitoring, Smart home integration, Remote property management, Family safety applications",
+                category: "software",
+                icon: "home"
+            },
+            {
+                id: 20,
+                name: "TPMS Tracker App",
+                fullName: "Asset Tracking & Monitoring Application",
+                image: "/static/TPMSTrackerApp.jpg",
+                features: [
+                    "Real-time asset location tracking",
+                    "Geo-fencing with alert zones",
+                    "Movement history and route playback",
+                    "Tamper detection alerts",
+                    "Battery level monitoring",
+                    "Multi-asset management dashboard",
+                    "Export tracking reports",
+                    "Integration with TPMS hardware"
+                ],
+                applications: "Telecom equipment tracking, Vehicle fleet management, High-value asset monitoring, Supply chain tracking, Field resource management",
+                category: "software",
+                icon: "map-marker-alt"
+            },
+            {
+                id: 21,
+                name: "I&C Portal",
+                fullName: "Installation & Commissioning Management System",
+                image: "/static/INC Form.png",
+                features: [
+                    "Comprehensive site detail management (chargeable, product type, functionality)",
+                    "Multi-level contact detail tracking (employees, technicians, supervisors)",
+                    "5-level escalation matrix configuration",
+                    "Installation & commissioning details (RRU, BTS, battery banks)",
+                    "Battery bank inventory management",
+                    "Site equipment tracking (door sensors, antennas, hooters)",
+                    "TPMS connectivity monitoring",
+                    "Field team assignment and tracking",
+                    "Real-time form submission and validation",
+                    "Master tracker integration"
+                ],
+                applications: "Telecom site deployment, Installation coordination, Commissioning documentation, Field team management, Equipment inventory tracking, Escalation workflow setup",
+                category: "software",
+                icon: "clipboard-check"
+            },
+            {
+                id: 23,
+                name: "AutoESC",  // Changed from "Calling System"
+                fullName: "Automated Escalation & Call Management System", 
+                image: "/static/Calling System.png",
+                features: [
+                    "5-level automated escalation calling (L1 to L5)",
+                    "IMEI-based site identification and tracking",
+                    "Client-wise contact management (Altius Infra TPIAMS, Crest Digitel, etc.)",
+                    "Circle-based regional call routing",
+                    "Site-specific contact details with hierarchy",
+                    "Global ID and Site Number tracking",
+                    "Alarm type-based call prioritization (MNSF, BTLV, DGON, etc.)",
+                    "Real-time call status monitoring (Answered, Busy, No Answer)",
+                    "Escalation chain with contact names and numbers",
+                    "Integration with Alarm Dashboard for automatic triggering"
+                ],
+                applications: "Emergency response systems, Automated technician dispatch, Multi-level escalation management, Site-specific contact routing, Alarm-based automated calling, Field team coordination",
+                category: "software",
+                icon: "phone-alt"
+            },
+            {
+                id: 24,
+                name: "Airtel Dashboard",
+                fullName: "Real-Time Telecom Site Monitoring & Analytics Platform",
+                image: "/static/Airtel-dashboard.png", 
+                features: [
+                    "Real-time communication status monitoring (OK, Not OK, Data Not OK)",
+                    "Power source analytics (Mains, DG, Battery, Solar, Hybrid modes)",
+                    "Automated Robot Call (TT) status tracking with escalation levels",
+                    "Multi-alarm monitoring system (Mains Fail, Door Open, Smoke/Fire, Temperature)",
+                    "Advanced filtering by Circle, Cluster, District, Site Type, and Date Range",
+                    "Run hours trend analysis for EB, DG, Battery, and Solar sources",
+                    "Percentage-based metrics for all monitored parameters",
+                    "Export and print report functionality",
+                    "Site count and statistical overview dashboard",
+                    "Real-time data refresh with timestamp tracking"
+                ],
+                applications: "Telecom network operations centers (NOC), Site health monitoring, Power management analytics, Alarm response coordination, Preventive maintenance scheduling, Performance reporting and analysis",
+                category: "software",
+                icon: "tachometer-alt"
+            },
+        ];
+
+        const allProducts = [...hardwareProducts, ...softwareProducts];
+
+        const advantages = [
+            { title: "Pan-India Presence", text: "300+ trained field engineers & operational managers", icon: "map-marked-alt" },
+            { title: "In-House R&D Team", text: "Continuous innovation & customization", icon: "flask" },
+            { title: "Software Development", text: "Apps, dashboards & integrations", icon: "code" },
+            { title: "Own Production Facility", text: "Quality control & faster delivery", icon: "industry" },
+            { title: "End-to-End Capability", text: "Design → Development → Manufacturing → Deployment → Support", icon: "layer-group" },
+            { title: "Proven Deployments", text: "Telecom-grade rugged design", icon: "award" },
+            { title: "Scalable Solutions", text: "Small sites to nationwide deployments", icon: "expand-arrows-alt" }
+        ];
+
+        // Image Viewer Component
+        const ImageViewer = ({ product, onClose, onNext, onPrev, showNavigation = true }) => {
+            if (!product) return null;
+            
+            return (
+                <div className="fixed inset-0 bg-black/95 z-[100] flex items-center justify-center p-4 animate-imageZoomIn" onClick={onClose}>
+                    <div className="relative w-full h-full flex items-center justify-center" onClick={e => e.stopPropagation()}>
+                        {/* Close Button */}
+                        <button 
+                            onClick={onClose}
+                            className="absolute top-6 right-6 md:top-8 md:right-8 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-all duration-300 z-10"
+                        >
+                            <XIcon className="w-6 h-6 text-white" />
+                        </button>
+                        
+                        {/* Product Info */}
+                        <div className="absolute top-6 left-6 z-10 bg-black/60 backdrop-blur-sm rounded-lg p-4 text-white max-w-md">
+                            <h3 className="text-xl font-bold mb-1">{product.name}</h3>
+                            <p className="text-sm text-gray-200">{product.fullName}</p>
+                        </div>
+                        
+                        {/* Image Container */}
+                        <div className="relative w-full h-full flex items-center justify-center">
+                            <img 
+                                src={product.image} 
+                                alt={product.name}
+                                className="max-w-[95vw] max-h-[85vh] object-contain rounded-lg shadow-2xl"
+                                onError={(e) => {
+                                    e.target.style.display = 'none';
+                                    e.target.parentElement.innerHTML = `
+                                        <div class="w-full h-[80vh] flex flex-col items-center justify-center bg-gradient-to-br from-blue-900/50 to-gray-900/50 rounded-lg">
+                                            <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center mb-6">
+                                                <i class="fas fa-${product.icon} text-white text-3xl"></i>
+                                            </div>
+                                            <div class="text-white text-2xl font-bold mb-2">${product.name}</div>
+                                            <div class="text-gray-300">Image not available</div>
+                                        </div>`;
+                                }}
+                            />
+                            
+                            {/* Zoom Hint */}
+                            <div className="absolute bottom-6 right-6 bg-black/60 backdrop-blur-sm rounded-lg p-3 text-white text-sm flex items-center">
+                                <i className="fas fa-search-plus mr-2"></i>
+                                <span>Scroll to zoom • Click outside to close</span>
+                            </div>
+                        </div>
+                        
+                        {/* Navigation Buttons */}
+                        {showNavigation && (
+                            <>
+                                <button 
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onPrev();
+                                    }}
+                                    className="absolute left-6 top-1/2 transform -translate-y-1/2 w-14 h-14 image-nav-button rounded-full flex items-center justify-center text-white text-2xl"
+                                >
+                                    <ChevronLeftIcon className="w-7 h-7" />
+                                </button>
+                                
+                                <button 
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onNext();
+                                    }}
+                                    className="absolute right-6 top-1/2 transform -translate-y-1/2 w-14 h-14 image-nav-button rounded-full flex items-center justify-center text-white text-2xl"
+                                >
+                                    <ChevronRightIcon className="w-7 h-7" />
+                                </button>
+                            </>
+                        )}
+                        
+                        {/* Product Details - Bottom Panel */}
+                        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-black/60 backdrop-blur-sm rounded-lg p-4 text-white max-w-2xl w-full">
+                            <div className="flex flex-wrap gap-2 mb-3 justify-center">
+                                {product.features.slice(0, 3).map((feature, i) => (
+                                    <span key={i} className="bg-white/20 text-xs px-3 py-1 rounded-full">
+                                        {feature}
+                                    </span>
+                                ))}
+                            </div>
+                            <p className="text-sm text-gray-200 text-center">{product.applications}</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Floating Shape Component
+        const FloatingShape = ({ size, top, left, color, delay }) => {
+            return (
+                <div 
+                    className="floating-shape"
+                    style={{
+                        width: `${size}px`,
+                        height: `${size}px`,
+                        top: `${top}%`,
+                        left: `${left}%`,
+                        background: color,
+                        animationDelay: `${delay}s`
+                    }}
+                />
+            );
+        };
+
+        // Main Component
+        function ShrotiPortfolio() {
+            const [menuOpen, setMenuOpen] = useState(false);
+            const [selectedProduct, setSelectedProduct] = useState(null);
+            const [activeSection, setActiveSection] = useState('hero');
+            const [scrolled, setScrolled] = useState(false);
+            const [visibleHardwareProducts, setVisibleHardwareProducts] = useState([]);
+            const [visibleSoftwareProducts, setVisibleSoftwareProducts] = useState([]);
+            const [visibleAdvantages, setVisibleAdvantages] = useState([]);
+            const [activeCategory, setActiveCategory] = useState('hardware');
+            const [zoomedProduct, setZoomedProduct] = useState(null);
+            const [zoomedInProduct, setZoomedInProduct] = useState(null);
+            
+            const heroRef = useRef(null);
+            const productsRef = useRef(null);
+            const advantagesRef = useRef(null);
+            const contactRef = useRef(null);
+
+            const whatsappNumber = "9755522181";
+            const whatsappMessage = encodeURIComponent("Hello Shroti Telecom,\n\nI'm interested in your telecom monitoring and automation solutions. Could you please provide me with more information?\n\nBest regards,");
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setScrolled(window.scrollY > 50);
+                    
+                    const sections = ['hero', 'products', 'why-shroti', 'contact'];
+                    const current = sections.find(section => {
+                        const element = document.getElementById(section);
+                        if (element) {
+                            const rect = element.getBoundingClientRect();
+                            return rect.top <= 100 && rect.bottom >= 100;
+                        }
+                        return false;
+                    });
+                    if (current) setActiveSection(current);
+                };
+
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            useEffect(() => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('section-visible');
+                        }
+                    });
+                }, { threshold: 0.1 });
+                
+                const sections = document.querySelectorAll('.section-hidden');
+                sections.forEach(section => observer.observe(section));
+                
+                return () => {
+                    sections.forEach(section => observer.unobserve(section));
+                };
+            }, []);
+
+            useEffect(() => {
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i < hardwareProducts.length) {
+                        setVisibleHardwareProducts(prev => [...prev, hardwareProducts[i]]);
+                        i++;
+                    } else {
+                        clearInterval(interval);
+                    }
+                }, 100);
+                
+                return () => clearInterval(interval);
+            }, []);
+
+            useEffect(() => {
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i < softwareProducts.length) {
+                        setVisibleSoftwareProducts(prev => [...prev, softwareProducts[i]]);
+                        i++;
+                    } else {
+                        clearInterval(interval);
+                    }
+                }, 100);
+                
+                return () => clearInterval(interval);
+            }, []);
+
+            useEffect(() => {
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i < advantages.length) {
+                        setVisibleAdvantages(prev => [...prev, advantages[i]]);
+                        i++;
+                    } else {
+                        clearInterval(interval);
+                    }
+                }, 150);
+                
+                return () => clearInterval(interval);
+            }, []);
+
+            const scrollToSection = (id) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    setMenuOpen(false);
+                }
+            };
+
+            const productEnterStyle = (index) => {
+                return {
+                    animationDelay: `${index * 0.1}s`
+                };
+            };
+
+            const handleProductImageClick = (product, e) => {
+                e.stopPropagation();
+                setZoomedProduct(product);
+            };
+
+            const handlePopupImageClick = (product, e) => {
+                e.stopPropagation();
+                setZoomedInProduct(product);
+            };
+
+            const handlePopupCloseClick = (e) => {
+                e.stopPropagation();
+                setSelectedProduct(null);
+            };
+
+            const handleNextProduct = () => {
+                if (!zoomedProduct) return;
+                const currentProducts = activeCategory === 'hardware' ? hardwareProducts : softwareProducts;
+                const currentIndex = currentProducts.findIndex(p => p.id === zoomedProduct.id);
+                const nextIndex = (currentIndex + 1) % currentProducts.length;
+                setZoomedProduct(currentProducts[nextIndex]);
+            };
+
+            const handlePrevProduct = () => {
+                if (!zoomedProduct) return;
+                const currentProducts = activeCategory === 'hardware' ? hardwareProducts : softwareProducts;
+                const currentIndex = currentProducts.findIndex(p => p.id === zoomedProduct.id);
+                const prevIndex = (currentIndex - 1 + currentProducts.length) % currentProducts.length;
+                setZoomedProduct(currentProducts[prevIndex]);
+            };
+
+            const handleNextPopupProduct = () => {
+                if (!zoomedInProduct) return;
+                const currentProducts = allProducts;
+                const currentIndex = currentProducts.findIndex(p => p.id === zoomedInProduct.id);
+                const nextIndex = (currentIndex + 1) % currentProducts.length;
+                setZoomedInProduct(currentProducts[nextIndex]);
+            };
+
+            const handlePrevPopupProduct = () => {
+                if (!zoomedInProduct) return;
+                const currentProducts = allProducts;
+                const currentIndex = currentProducts.findIndex(p => p.id === zoomedInProduct.id);
+                const prevIndex = (currentIndex - 1 + currentProducts.length) % currentProducts.length;
+                setZoomedInProduct(currentProducts[prevIndex]);
+            };
+
+            const renderProductCard = (product, index) => (
+                <div
+                    key={product.id}
+                    onClick={() => {
+                        if (product.id === 14 && product.category === 'hardware') {
+                            window.location.href = '/tpms';
+                        } else {
+                            setSelectedProduct(product);
+                        }
+                    }}
+                    className="bg-white rounded-2xl border border-gray-200 hover:border-blue-500 shadow-lg hover:shadow-2xl transition-all duration-500 product-card overflow-hidden cursor-pointer group relative"
+                    style={productEnterStyle(index)}
+                >
+                    <div className="absolute top-4 right-4 w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 z-10">
+                        <i className={`fas fa-${product.icon}`}></i>
+                    </div>
+                    
+                    <div 
+                        className="h-56 bg-gradient-to-br from-gray-50 to-blue-50 flex items-center justify-center p-6 relative overflow-hidden image-zoom-container"
+                        onClick={(e) => handleProductImageClick(product, e)}
+                    >
+                        <div className="absolute top-4 left-4 z-10">
+                            <button className="w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center text-blue-600 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110">
+                                <i className="fas fa-expand text-sm"></i>
+                            </button>
+                        </div>
+                        
+                        <div className="absolute inset-0 shimmer-bg opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <img 
+                            src={product.image} 
+                            alt={product.name}
+                            className="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-700 z-10 relative"
+                            onError={(e) => {
+                                e.target.style.display = 'none';
+                                e.target.parentElement.innerHTML = `
+                                    <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50 z-10 relative">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center mb-4">
+                                            <i class="fas fa-${product.icon} text-white text-2xl"></i>
+                                        </div>
+                                        <div class="text-blue-700 font-semibold">${product.name}</div>
+                                    </div>`;
+                            }}
+                        />
+                    </div>
+                    
+                    <div className="p-7">
+                        <h3 className="text-2xl font-bold mb-3 text-gray-900 group-hover:text-blue-600 transition-colors">
+                            {product.name}
+                        </h3>
+                        <p className="text-gray-600 mb-5 line-clamp-2">{product.fullName}</p>
+                        
+                        <div className="flex items-center justify-between">
+                            <div className="text-blue-600 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform duration-300">
+                                {product.id === 14 && product.category === 'hardware' ? 'View Full Details' : 'View Details'} 
+                                <ChevronRightIcon className="w-4 h-4 ml-2" />
+                            </div>
+                            
+                            <div className={`text-xs text-gray-500 px-3 py-1 rounded-full ${
+                                product.category === 'hardware' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'
+                            }`}>
+                                {product.category === 'hardware' ? 'Hardware' : 'Software'}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div className={`absolute bottom-0 left-0 right-0 h-1 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ${
+                        product.category === 'hardware' ? 'bg-gradient-to-r from-yellow-500 to-orange-500' : 'bg-gradient-to-r from-green-500 to-blue-500'
+                    }`}></div>
+                </div>
+            );
+
+            const isImageOpen = zoomedProduct || zoomedInProduct;
+
+            return (
+                <div className="min-h-screen bg-white text-gray-900 overflow-hidden">
+                    {/* Animated Background Shapes */}
+                    <div className="fixed inset-0 overflow-hidden pointer-events-none">
+                        <FloatingShape size={400} top={10} left={5} color="linear-gradient(90deg, rgba(59, 130, 246, 0.05), rgba(37, 99, 235, 0.03))" delay={0} />
+                        <FloatingShape size={300} top={70} left={80} color="linear-gradient(90deg, rgba(59, 130, 246, 0.04), rgba(37, 99, 235, 0.02))" delay={1} />
+                        <FloatingShape size={500} top={40} left={60} color="linear-gradient(90deg, rgba(59, 130, 246, 0.03), rgba(37, 99, 235, 0.01))" delay={2} />
+                    </div>
+
+                    {/* Floating WhatsApp Button - Hidden when image is open */}
+                    {!isImageOpen && (
+                        <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="fixed bottom-24 right-8 w-16 h-16 whatsapp-button rounded-full shadow-2xl flex items-center justify-center z-40 animate-whatsapp-pulse"
+                        >
+                            <i className="fab fa-whatsapp text-white text-2xl"></i>
+                        </a>
+                    )}
+
+                    {/* Product Image Zoom Viewer */}
+                    {zoomedProduct && (
+                        <ImageViewer
+                            product={zoomedProduct}
+                            onClose={() => setZoomedProduct(null)}
+                            onNext={handleNextProduct}
+                            onPrev={handlePrevProduct}
+                            showNavigation={true}
+                        />
+                    )}
+
+                    {/* Popup Image Zoom Viewer */}
+                    {zoomedInProduct && (
+                        <ImageViewer
+                            product={zoomedInProduct}
+                            onClose={() => setZoomedInProduct(null)}
+                            onNext={handleNextPopupProduct}
+                            onPrev={handlePrevPopupProduct}
+                            showNavigation={true}
+                        />
+                    )}
+
+                    {/* Navbar - Hidden when image is open */}
+                    {!isImageOpen && (
+                        <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'bg-white/90 shadow-lg glass-effect' : 'bg-white/80 backdrop-blur-sm border-b border-gray-200'}`}>
+                            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            
+                                <div className="flex justify-between items-center h-16">
+                                    <div className="flex items-center space-x-3 animate-fadeInUp">
+                                        <img 
+                                            src="/static/logo.png" 
+                                            alt="Shroti Telecom Logo" 
+                                            className="h-12 w-auto object-contain"
+                                            onError={(e) => {
+                                                e.target.style.display = 'none';
+                                                e.target.nextElementSibling.style.display = 'flex';
+                                            }}
+                                        />
+                                        <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl items-center justify-center shadow-lg animate-pulse-glow" style={{display: 'none'}}>
+                                            <ShieldIcon className="w-7 h-7 text-white" />
+                                        </div>
+                                        <div>
+                                            <h1 className="text-2xl font-bold text-gray-900">
+                                                Shroti Telecom
+                                            </h1>
+                                            <p className="text-xs text-gray-600">Pvt. Ltd.</p>
+                                        </div>
+                                    </div>
+                                    <div className="hidden md:flex space-x-8">
+                                        {['hero', 'products', 'why-shroti', 'contact'].map((section, index) => (
+                                            <button
+                                                key={section}
+                                                onClick={() => scrollToSection(section)}
+                                                className={`text-sm font-semibold transition-all duration-300 pb-1 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-blue-600 after:transition-all after:duration-300 after:w-0 hover:after:w-full ${
+                                                    activeSection === section ? 'text-blue-600 after:w-full' : 'text-gray-700 hover:text-blue-600'
+                                                }`}
+                                                style={{animationDelay: `${index * 0.1}s`}}
+                                            >
+                                                {section === 'hero' ? 'Home' : section.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+                                            </button>
+                                        ))}
+                                    </div>
+
+                                    <button
+                                        onClick={() => setMenuOpen(!menuOpen)}
+                                        className="md:hidden p-2 rounded-xl hover:bg-gray-100 transition-all duration-300"
+                                    >
+                                        {menuOpen ? <XIcon className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
+                                    </button>
+                                </div>
+                            </div>
+
+                            {menuOpen && (
+                                <div className="md:hidden bg-white/95 backdrop-blur-sm border-t border-gray-200 animate-fadeInUp">
+                                    {['hero', 'products', 'why-shroti', 'contact'].map(section => (
+                                        <button
+                                            key={section}
+                                            onClick={() => scrollToSection(section)}
+                                            className="block w-full text-left px-6 py-4 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-300 hover:pl-8"
+                                        >
+                                            {section === 'hero' ? 'Home' : section.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </nav>
+                    )}
+
+                    <section id="hero" ref={heroRef} className="min-h-screen flex items-center justify-center relative pt-20 overflow-hidden">
+                        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-gray-100"></div>
+                        
+                        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+                            <div className="inline-block mb-8 px-6 py-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200 shadow-sm animate-float">
+                                <span className="text-blue-700 text-sm font-semibold flex items-center justify-center">
+                                    <i className="fas fa-shield-alt mr-2"></i>
+                                    Security | Monitoring | Power Automation | IoT Solutions
+                                </span>
+                            </div>
+                            
+                            <h1 className="text-5xl md:text-7xl font-bold mb-8 text-gray-900">
+                                <span className="gradient-text font-cursive italic ">Innovation</span> in Telecom Infrastructure
+                            </h1>
+                            
+                            <p className="text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
+                                Delivering cutting-edge monitoring and automation solutions for 
+                                <span className="font-semibold text-blue-600"> telecom networks across India</span>
+                            </p>
+                            
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button
+                                    onClick={() => scrollToSection('products')}
+                                    className="px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-blue-900 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl shadow-lg flex items-center justify-center group"
+                                >
+                                    <span>Explore Products</span>
+                                    <i className="fas fa-arrow-right ml-3 group-hover:translate-x-2 transition-transform"></i>
+                                </button>
+                                
+                                <button
+                                    onClick={() => scrollToSection('contact')}
+                                    className="px-8 py-3 bg-white border-2 border-gray-300 rounded-xl font-semibold hover:border-blue-600 hover:text-blue-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl flex items-center justify-center group"
+                                >
+                                    <span>Contact Us</span>
+                                    <i className="fas fa-phone ml-3 group-hover:scale-110 transition-transform"></i>
+                                </button>
+                            </div>
+                            
+                            <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6">
+                                {[
+                                    { number: "17+", label: "Products" },
+                                    { number: "300+", label: "Engineers" },
+                                    { number: "1000+", label: "Deployments" },
+                                    { number: "10+", label: "Years Experience" }
+                                ].map((stat, index) => (
+                                    <div 
+                                        key={index}
+                                        className="bg-white/70 backdrop-blur-sm p-6 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-all duration-500 stagger-item"
+                                        style={productEnterStyle(index)}
+                                    >
+                                        <div className="text-3xl font-bold text-blue-600">{stat.number}</div>
+                                        <div className="text-gray-600 mt-2">{stat.label}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                        
+                        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                            <i className="fas fa-chevron-down text-blue-500 text-2xl"></i>
+                        </div>
+                    </section>
+
+                    <section id="products" ref={productsRef} className="py-24 px-4 bg-white relative overflow-hidden section-hidden">
+                        <div className="max-w-7xl mx-auto relative">
+                            <div className="text-center mb-20">
+                                <div className="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-4 animate-pulse">
+                                    <i className="fas fa-star mr-2"></i>Our Solutions
+                                </div>
+                                <h2 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
+                                    Product <span className="gradient-text">Portfolio</span>
+                                </h2>
+                                <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                                    Hardware & Software Solutions for Modern Telecom Infrastructure
+                                </p>
+                            </div>
+
+                            {/* Category Tabs */}
+                            <div className="flex justify-center mb-12">
+                                <div className="inline-flex bg-gray-100 p-2 rounded-2xl">
+                                    <button
+                                        onClick={() => setActiveCategory('hardware')}
+                                        className={`px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 ${
+                                            activeCategory === 'hardware' 
+                                                ? 'bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-lg' 
+                                                : 'text-gray-700 hover:text-gray-900'
+                                        }`}
+                                    >
+                                        <i className="fas fa-microchip mr-3"></i>
+                                        Hardware Products
+                                    </button>
+                                    <button
+                                        onClick={() => setActiveCategory('software')}
+                                        className={`px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 ${
+                                            activeCategory === 'software' 
+                                                ? 'bg-gradient-to-r from-green-500 to-blue-500 text-white shadow-lg' 
+                                                : 'text-gray-700 hover:text-gray-900'
+                                        }`}
+                                    >
+                                        <i className="fas fa-code mr-3"></i>
+                                        Software Products
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Hardware Products Section */}
+                            {activeCategory === 'hardware' && (
+                                <div className="animate-fadeInUp">
+                                    <div className="flex items-center justify-center mb-12">
+                                        <div className="w-16 h-16 bg-gradient-to-br from-yellow-100 to-orange-100 rounded-2xl flex items-center justify-center text-yellow-600 text-2xl mr-6">
+                                            <i className="fas fa-microchip"></i>
+                                        </div>
+                                        <div className="text-center">
+                                            <h3 className="text-4xl font-bold text-gray-900 mb-2">Hardware Products</h3>
+                                            <p className="text-gray-600 text-xl">Physical devices and hardware solutions</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                        {visibleHardwareProducts.map((product, index) => renderProductCard(product, index))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Software Products Section */}
+                            {activeCategory === 'software' && (
+                                <div className="animate-fadeInUp">
+                                    <div className="flex items-center justify-center mb-12">
+                                        <div className="w-16 h-16 bg-gradient-to-br from-green-100 to-blue-100 rounded-2xl flex items-center justify-center text-green-600 text-2xl mr-6">
+                                            <i className="fas fa-code"></i>
+                                        </div>
+                                        <div className="text-center">
+                                            <h3 className="text-4xl font-bold text-gray-900 mb-2">Software Products</h3>
+                                            <p className="text-gray-600 text-xl">Monitoring systems and software platforms</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                        {visibleSoftwareProducts.map((product, index) => renderProductCard(product, index))}
+                                    </div>
+                                </div>
+                            )}
+                            
+                            <div className="text-center mt-16">
+                                <div className="inline-flex items-center text-gray-600">
+                                    <i className="fas fa-mouse-pointer mr-3 text-blue-500"></i>
+                                    <span>Click on any product card to view detailed information</span>
+                                </div>
+                                <div className="inline-flex items-center text-gray-500 text-sm mt-2">
+                                    <i className="fas fa-expand mr-2 text-green-500"></i>
+                                    <span>Click on images to zoom in</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="why-shroti" ref={advantagesRef} className="py-24 px-4 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden section-hidden">
+                        <div className="max-w-7xl mx-auto">
+                            <div className="text-center mb-20">
+                                <div className="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-semibold mb-4">
+                                    <i className="fas fa-check-circle mr-2"></i>Why Choose Us
+                                </div>
+                                <h2 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
+                                    Why <span className="gradient-text font-cursive-bold">Shroti Telecom</span>
+                                </h2>
+                                <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                                    Your Trusted Partner in Telecom Infrastructure Solutions
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                {advantages.map((adv, index) => (
+                                    <div
+                                        key={index}
+                                        className="bg-white rounded-2xl p-8 border border-gray-200 hover:border-blue-500 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 relative overflow-hidden group"
+                                        style={{animationDelay: `${index * 0.15}s`}}
+                                    >
+                                        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-green-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                                        
+                                        <div className="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-50 rounded-2xl flex items-center justify-center mb-6 text-blue-600 text-2xl">
+                                            <i className={`fas fa-${adv.icon}`}></i>
+                                        </div>
+                                        
+                                        <h3 className="text-2xl font-bold mb-4 text-gray-900 group-hover:text-blue-600 transition-colors">
+                                            {adv.title}
+                                        </h3>
+                                        <p className="text-gray-600 leading-relaxed">{adv.text}</p>
+                                        
+                                        <div className="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                                            <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                                                <i className="fas fa-arrow-right"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            
+                            <div className="mt-20 bg-gradient-to-r from-blue-600 to-blue-800 rounded-3xl p-10 text-center text-white shadow-2xl transform hover:scale-[1.02] transition-transform duration-500">
+                                <h3 className="text-3xl font-bold mb-6">
+                                    <i className="fas fa-handshake mr-4"></i>
+                                    Partnership & Collaboration
+                                </h3>
+                                <p className="text-xl mb-8 max-w-3xl mx-auto">
+                                    We work closely with telecom operators, infrastructure providers, and system integrators to deliver customized solutions.
+                                </p>
+                                <button
+                                    onClick={() => scrollToSection('contact')}
+                                    className="px-10 py-4 bg-white text-blue-700 rounded-xl font-bold hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 shadow-lg"
+                                >
+                                    Become a Partner <i className="fas fa-arrow-right ml-3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="contact" ref={contactRef} className="py-24 px-4 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden section-hidden">
+                        <div className="max-w-5xl mx-auto text-center relative">
+                            <div className="absolute -top-20 -left-20 w-64 h-64 bg-blue-100 rounded-full opacity-20 animate-pulse"></div>
+                            <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-blue-100 rounded-full opacity-20 animate-pulse"></div>
+                            
+                            <h2 className="text-5xl md:text-6xl font-bold mb-8 text-gray-900">
+                                Ready to <span className="gradient-text">Transform</span> Your Infrastructure?
+                            </h2>
+                            <p className="text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
+                                Contact our expert team to discuss your telecom monitoring and automation needs
+                            </p>
+                            
+                            <div className="flex flex-col sm:flex-row gap-8 justify-center mb-16">
+                                <a
+                                    href="mailto:shroti@shroti.in"
+                                    className="px-12 py-3 bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-2xl font-bold hover:from-blue-700 hover:to-blue-900 transition-all duration-300 transform hover:-translate-y-2 shadow-2xl flex items-center justify-center group"
+                                >
+                                    <i className="fas fa-envelope text-2xl mr-4 group-hover:scale-110 transition-transform"></i>
+                                    <div className="text-left">
+                                        <div className="text-sm">Email Us</div>
+                                        <div className="text-lg">shroti@shroti.in</div>
+                                    </div>
+                                </a>
+                                
+                                <a
+                                    href={whatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-12 py-3 whatsapp-button text-white rounded-2xl font-bold transition-all duration-300 transform hover:-translate-y-2 shadow-2xl flex items-center justify-center group"
+                                >
+                                    <i className="fab fa-whatsapp text-2xl mr-4 group-hover:scale-110 transition-transform"></i>
+                                    <div className="text-left">
+                                        <div className="text-sm">WhatsApp</div>
+                                        <div className="text-lg">+91 {whatsappNumber}</div>
+                                    </div>
+                                </a>
+                            </div>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                                <div className="bg-white p-8 rounded-2xl border border-gray-200 hover:border-blue-500 transition-all duration-300">
+                                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-xl mb-6">
+                                        <i className="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <h4 className="text-xl font-bold mb-4">Office Address</h4>
+                                    <p className="text-gray-600">
+                                        Shroti Telecom Pvt. Ltd.<br />
+                                        *S-17, Thaddaram Complex, M.P. Nagar, Zone I, Bhopal, (Madhya Pradesh)<br/>
+                                    </p>
+                                </div>
+                                
+                                <div className="bg-white p-8 rounded-2xl border border-gray-200 hover:border-blue-500 transition-all duration-300">
+                                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-xl mb-6">
+                                        <i className="fas fa-clock"></i>
+                                    </div>
+                                    <h4 className="text-xl font-bold mb-4">Business Hours</h4>
+                                    <p className="text-gray-600">
+                                        Monday - Saturday: 10AM - 6PM<br />
+                                    </p>
+                                </div>
+                                
+                                <div className="bg-white p-8 rounded-2xl border border-gray-200 hover:border-blue-500 transition-all duration-300">
+                                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-xl mb-6">
+                                        <i className="fas fa-headset"></i>
+                                    </div>
+                                    <h4 className="text-xl font-bold mb-4">Support</h4>
+                                    <p className="text-gray-600">
+                                        24/7 Technical Support<br />
+                                        Remote & On-site Services
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div className="mt-12 p-8 bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl border border-green-200">
+                                <h3 className="text-2xl font-bold mb-4 text-gray-900">
+                                    <i className="fab fa-whatsapp text-green-600 mr-3"></i>
+                                    Quick Connect via WhatsApp
+                                </h3>
+                                <p className="text-gray-600 mb-6">
+                                    Get instant responses for product inquiries, technical support, and partnership opportunities.
+                                </p>
+                                <a
+                                    href={whatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center px-8 py-4 whatsapp-button text-white rounded-xl font-bold hover:shadow-xl transition-all duration-300"
+                                >
+                                    <i className="fab fa-whatsapp text-2xl mr-3"></i>
+                                    Start WhatsApp Conversation
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer className="bg-gradient-to-r from-gray-900 to-blue-900 text-white py-12 px-4">
+                        <div className="max-w-7xl mx-auto">
+                            <div className="flex flex-col md:flex-row justify-between items-center">
+                                <div className="mb-8 md:mb-0">
+                                    <div className="flex items-center space-x-3 mb-6">
+                                        <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center">
+                                            <ShieldIcon className="w-7 h-7 text-blue-600" />
+                                        </div>
+                                        <div>
+                                            <h1 className="text-2xl font-bold text-white">
+                                                Shroti Telecom
+                                            </h1>
+                                            <p className="text-sm text-gray-300">Pvt. Ltd.</p>
+                                        </div>
+                                    </div>
+                                    <p className="text-gray-300 max-w-md">
+                                        Leading provider of telecom infrastructure solutions with pan-India presence and proven deployments.
+                                    </p>
+                                </div>
+                                
+                                <div className="flex space-x-6">
+                                    <a 
+                                        href="https://www.linkedin.com/company/shroti-telecom-private-limited/" 
+                                        className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 hover:scale-110"
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                    >
+                                        <i className="fab fa-linkedin-in"></i>
+                                    </a>
+
+                                    <a 
+                                        href="https://x.com/ShrotiTelecom?t=z8eNeN3Kazdo3AH5jspZgg&s=09" 
+                                        className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 hover:scale-110 x-icon"
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                    >
+                                        𝕏
+                                    </a>
+                                    
+                                    <a 
+                                        href="https://www.facebook.com/Shrotitelecom/" 
+                                        className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 hover:scale-110"
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                    >
+                                        <i className="fab fa-facebook-f"></i>
+                                    </a>
+                                    
+                                    <a 
+                                        href={whatsappUrl}
+                                        className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-all duration-300 hover:scale-110 animate-whatsapp-pulse"
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                    >
+                                        <i className="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div className="border-t border-white/20 mt-10 pt-8 text-center">
+                                <p className="mb-2 text-gray-300">© 2025 Shroti Telecom Pvt. Ltd. All rights reserved.</p>
+                                <p className="text-sm text-gray-400">
+                                    <i className="fas fa-shield-alt mr-2"></i>
+                                    Security | Monitoring | Power Automation | IoT Solutions
+                                </p>
+                            </div>
+                        </div>
+                    </footer>
+
+                    {selectedProduct && (
+                        <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 animate-fadeInUp" onClick={() => setSelectedProduct(null)}>
+                            <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl transform transition-all duration-500 scale-95 hover:scale-100" onClick={e => e.stopPropagation()}>
+                                <div 
+                                    className="relative h-72 bg-gradient-to-br from-gray-50 to-blue-50 cursor-zoom-in"
+                                    onClick={(e) => handlePopupImageClick(selectedProduct, e)}
+                                >
+                                    <div className="absolute top-4 right-4 z-20 flex space-x-2">
+                                        <button 
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                handlePopupImageClick(selectedProduct, e);
+                                            }}
+                                            className="w-10 h-10 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300"
+                                            title="Zoom image"
+                                        >
+                                            <MaximizeIcon className="w-5 h-5 text-gray-700" />
+                                        </button>
+                                        <button 
+                                            onClick={(e) => handlePopupCloseClick(e)}
+                                            className="w-10 h-10 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300"
+                                        >
+                                            <XIcon className="w-5 h-5 text-gray-700" />
+                                        </button>
+                                    </div>
+                                    
+                                    <img 
+                                        src={selectedProduct.image} 
+                                        alt={selectedProduct.name}
+                                        className="w-full h-full object-contain p-10"
+                                    />
+                                </div>
+                                
+                                <div className="p-10">
+                                    <div className="flex items-center mb-6">
+                                        <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-2xl mr-6 ${
+                                            selectedProduct.category === 'hardware' 
+                                                ? 'bg-gradient-to-br from-yellow-100 to-orange-100 text-yellow-600'
+                                                : 'bg-gradient-to-br from-green-100 to-blue-100 text-green-600'
+                                        }`}>
+                                            <i className={`fas fa-${selectedProduct.icon}`}></i>
+                                        </div>
+                                        <div>
+                                            <h2 className="text-4xl font-bold text-gray-900">{selectedProduct.name}</h2>
+                                            <p className="text-blue-600 text-xl">{selectedProduct.fullName}</p>
+                                            <div className={`mt-2 inline-block px-3 py-1 rounded-full text-sm font-semibold ${
+                                                selectedProduct.category === 'hardware' 
+                                                    ? 'bg-yellow-100 text-yellow-800' 
+                                                    : 'bg-green-100 text-green-800'
+                                            }`}>
+                                                {selectedProduct.category === 'hardware' ? 'Hardware Product' : 'Software Product'}
+                                            </div>
+                                        </div>
+                                    </div>
+                    
+                                    <h3 className="text-2xl font-bold mb-6 text-gray-900 flex items-center">
+                                        <i className="fas fa-star text-yellow-500 mr-3"></i>
+                                        Key Features
+                                    </h3>
+                                    
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+                                        {selectedProduct.features.map((feature, i) => (
+                                            <div key={i} className="flex items-start p-4 bg-gray-50 rounded-xl hover:bg-blue-50 transition-colors duration-300">
+                                                <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mr-4 flex-shrink-0">
+                                                    <i className="fas fa-check"></i>
+                                                </div>
+                                                <span className="text-gray-700">{feature}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                    
+                                    <h3 className="text-2xl font-bold mb-6 text-gray-900 flex items-center">
+                                        <i className="fas fa-cogs text-blue-500 mr-3"></i>
+                                        Applications
+                                    </h3>
+                                    <div className="p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl mb-10 border border-blue-100">
+                                        <p className="text-gray-700 text-lg">{selectedProduct.applications}</p>
+                                    </div>
+                    
+                                    <div className="flex flex-wrap gap-6">
+                                        <button
+                                            onClick={(e) => handlePopupCloseClick(e)}
+                                            className="px-8 py-4 bg-gray-100 text-gray-900 rounded-xl font-bold hover:bg-gray-200 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg flex items-center"
+                                        >
+                                            <i className="fas fa-times mr-3"></i>
+                                            Close Preview
+                                        </button>
+                                        <button
+                                            onClick={(e) => handlePopupImageClick(selectedProduct, e)}
+                                            className="px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-xl font-bold hover:from-blue-700 hover:to-blue-900 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg flex items-center"
+                                        >
+                                            <i className="fas fa-expand mr-3"></i>
+                                            Zoom Image
+                                        </button>
+                                        
+                                        {/* Visit Website/App Button - Only for software products */}
+                                        {selectedProduct.category === 'software' && (
+                                            <button
+                                                onClick={() => {
+                                                    // Define URLs for different software products
+                                                    let url = '';
+                                                    switch(selectedProduct.id) {
+                                                        case 14: // TPMS
+                                                            url = 'https://tpms.shrotitele.com';
+                                                            break;
+                                                        case 15: // IAMS
+                                                            url = 'https://dashboard.shrotitele.com/admin_dashboard';
+                                                            break;
+                                                        case 16: // TPIAMS
+                                                            url = 'https://tpms.shrotitele.com';
+                                                            break;
+                                                        case 17: // RMS
+                                                            url = 'http://rms.shrotitele.com/';
+                                                            break;
+                                                        case 18: // TPMS App
+                                                            url = 'https://play.google.com/store/apps/details?id=com.telecom.loginapplication';
+                                                            break;
+                                                        case 19: // Home Security App
+                                                            url = 'https://play.google.com/store/apps/details?id=com.homesecuritystpl';
+                                                            break;
+                                                        case 20: // TPMS Tracker App
+                                                            url = 'https://play.google.com/store/apps/details?id=com.tpmstracker';
+                                                            break;
+                                                        case 24:
+                                                            url = 'http://61.246.175.203:7070/';
+                                                            break;
+                                                        default:
+                                                            url = '#';
+                                                    }
+                                                    
+                                                    if (url !== '#') {
+                                                        window.open(url, '_blank', 'noopener,noreferrer');
+                                                    }
+                                                }}
+                                                className="px-8 py-4 bg-gradient-to-r from-green-600 to-green-800 text-white rounded-xl font-bold hover:from-green-700 hover:to-green-900 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg flex items-center"
+                                            >
+                                                <i className="fas fa-external-link-alt mr-3"></i>
+                                                {selectedProduct.id >= 18 && selectedProduct.id <= 20 ? 'Visit App' : 'Visit Website'}
+                                            </button>
+                                        )}
+                                    </div>
+                                    
+                                    {/* Only show for software products with app links */}
+                                    {selectedProduct.category === 'software' && selectedProduct.id >= 18 && selectedProduct.id <= 20 && (
+                                        <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-xl">
+                                            <div className="flex items-center">
+                                                <i className="fas fa-mobile-alt text-green-600 text-xl mr-3"></i>
+                                                <p className="text-green-800 text-sm">
+                                                    This app is available on Google Play Store. Click "Visit App" to download.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    )}                    
+                    {/* Back to Top Button - Hidden when image is open */}
+                    {!isImageOpen && (
+                        <button
+                            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                            className={`fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-br from-blue-600 to-blue-800 text-white rounded-full shadow-2xl flex items-center justify-center transition-all duration-500 z-40 hover:scale-110 hover:shadow-3xl ${
+                                scrolled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+                            }`}
+                        >
+                            <i className="fas fa-arrow-up text-xl"></i>
+                        </button>
+                    )}
+                </div>
+            );
+        }
+
+        ReactDOM.render(<ShrotiPortfolio />, document.getElementById('root'));
+    </script>
+</body>
+</html>
+{% endverbatim %}
